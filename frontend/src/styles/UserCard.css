@@ -1,21 +1,41 @@
 /* ============================================================
-   UserCard.css — individual user card component
+   UserCard.css — user card component
    ============================================================ */
 
 .user-card {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--transition-normal),
               box-shadow var(--transition-normal),
               transform var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top accent line */
+.user-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-border-strong), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
 }
 
 .user-card:hover {
   border-color: var(--color-border-strong);
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.user-card:hover::before {
+  opacity: 1;
 }
 
 /* ── Card header ───────────────────────────────────────────── */
@@ -28,29 +48,31 @@
 }
 
 .user-card__avatar {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface-hover);
+  border: 1.5px solid var(--color-border);
+  background: linear-gradient(135deg, var(--color-bg-alt), var(--color-surface-hover));
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-secondary);
+  box-shadow: var(--shadow-xs);
 }
 
 .user-card__info {
   flex: 1;
   min-width: 0;
+  padding-top: 1px;
 }
 
 .user-card__name {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--color-text-primary);
   white-space: nowrap;
@@ -60,23 +82,23 @@
 }
 
 .user-card__email {
-  font-size: 13px;
-  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  color: var(--color-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 /* ── Divider ───────────────────────────────────────────────── */
 
 .user-card__divider {
   height: 1px;
-  background-color: var(--color-border);
+  background: linear-gradient(90deg, var(--color-border), transparent);
   margin: 0 0 var(--space-4);
 }
 
-/* ── Meta row ──────────────────────────────────────────────── */
+/* ── Meta ──────────────────────────────────────────────────── */
 
 .user-card__meta {
   display: flex;
@@ -89,17 +111,19 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--color-text-muted);
-  background-color: var(--color-surface-hover);
+  background-color: var(--color-accent-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  padding: 2px 8px;
+  padding: 3px 9px;
+  letter-spacing: 0.02em;
 }
 
 .user-card__meta-item span {
   color: var(--color-text-secondary);
+  font-weight: 500;
 }
 
-/* ── Card actions ──────────────────────────────────────────── */
+/* ── Actions ───────────────────────────────────────────────── */
 
 .user-card__actions {
   display: flex;
@@ -108,8 +132,21 @@
 
 .user-card__actions .btn {
   flex: 1;
-  font-size: 12px;
-  padding: 6px var(--space-3);
+  font-size: 12.5px;
+  padding: 7px var(--space-3);
+}
+
+/* Card-scoped button overrides (light context) */
+.user-card .btn--secondary-light {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.user-card .btn--secondary-light:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
 }
 
 .btn--outline-danger {

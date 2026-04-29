@@ -117,11 +117,11 @@ export default function UserModal({ user, onClose, onSave }) {
 
         {/* Actions */}
         <div className="modal__actions">
-          <button className="btn btn--secondary" onClick={onClose}>
+          <button className="btn btn--secondary-light" onClick={onClose}>
             Cancel
           </button>
           <button
-            className="btn btn--primary"
+            className="btn btn--primary-dark"
             onClick={handleSubmit}
             disabled={loading}
           >

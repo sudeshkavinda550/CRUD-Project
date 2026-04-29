@@ -1,5 +1,5 @@
 /* ============================================================
-   App.css — layout, header, main content, grid
+   App.css — layout, header, toolbar, grid, buttons, states
    ============================================================ */
 
 /* ── App shell ─────────────────────────────────────────────── */
@@ -15,12 +15,12 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-white);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-accent);
   padding: var(--space-4) var(--space-8);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(28, 22, 14, 0.18);
 }
 
 .header__brand {
@@ -33,16 +33,16 @@
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
-  color: var(--color-text-primary);
-  letter-spacing: -0.02em;
+  color: var(--color-text-inverse);
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
 .header__subtitle {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-text-muted);
-  letter-spacing: 0.04em;
+  color: rgba(250, 248, 245, 0.45);
+  letter-spacing: 0.06em;
 }
 
 .header__actions {
@@ -51,18 +51,19 @@
   gap: var(--space-3);
 }
 
-/* ── Status indicator ──────────────────────────────────────── */
+/* ── Status badge ──────────────────────────────────────────── */
 
 .status-badge {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  padding: var(--space-1) var(--space-3);
+  border: 1px solid rgba(250, 248, 245, 0.18);
+  border-radius: var(--radius-full);
+  padding: 5px var(--space-3);
   font-size: 12px;
-  color: var(--color-text-secondary);
+  color: rgba(250, 248, 245, 0.65);
   font-family: var(--font-mono);
+  background-color: rgba(250, 248, 245, 0.07);
 }
 
 .status-dot {
@@ -73,8 +74,8 @@
   transition: background-color var(--transition-normal);
 }
 
-.status-dot--active  { background-color: var(--color-success); }
-.status-dot--loading { background-color: var(--color-text-muted); }
+.status-dot--active  { background-color: #5ec98a; box-shadow: 0 0 0 2px rgba(94, 201, 138, 0.28); }
+.status-dot--loading { background-color: rgba(250, 248, 245, 0.35); }
 
 /* ── Buttons ───────────────────────────────────────────────── */
 
@@ -85,61 +86,125 @@
   font-size: 13px;
   font-weight: 500;
   border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-4);
+  padding: 7px var(--space-4);
   border: 1px solid transparent;
   transition: background-color var(--transition-fast),
               border-color var(--transition-fast),
-              color var(--transition-fast);
+              color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
   white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary — light surface on dark header */
 .btn--primary {
-  background-color: var(--color-accent);
-  color: var(--color-white);
-  border-color: var(--color-accent);
+  background-color: var(--color-surface-raised);
+  color: var(--color-accent);
+  border-color: var(--color-surface-raised);
+  font-weight: 600;
 }
 
 .btn--primary:hover {
+  background-color: #f0ece4;
+  border-color: #f0ece4;
+}
+
+/* Primary in light context (modals, empty state) */
+.btn--primary-dark {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  border-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.btn--primary-dark:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
 }
 
+/* Secondary */
 .btn--secondary {
+  background-color: transparent;
+  color: rgba(250, 248, 245, 0.7);
+  border-color: rgba(250, 248, 245, 0.22);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(250, 248, 245, 0.1);
+  border-color: rgba(250, 248, 245, 0.4);
+  color: var(--color-text-inverse);
+}
+
+/* Secondary in light context */
+.btn--secondary-light {
   background-color: transparent;
   color: var(--color-text-secondary);
   border-color: var(--color-border);
 }
 
-.btn--secondary:hover {
+.btn--secondary-light:hover {
   background-color: var(--color-surface-hover);
   border-color: var(--color-border-strong);
   color: var(--color-text-primary);
 }
 
+/* Danger */
 .btn--danger {
   background-color: var(--color-danger);
-  color: var(--color-white);
+  color: #fff;
   border-color: var(--color-danger);
 }
 
 .btn--danger:hover {
-  background-color: #a93226;
+  background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
 }
 
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 /* ── Main content ──────────────────────────────────────────── */
 
 .main {
-  max-width: 1120px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-8) var(--space-8);
 }
 
-/* ── Toolbar (search row) ──────────────────────────────────── */
+/* ── Section header ────────────────────────────────────────── */
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.section-header__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ── Toolbar ───────────────────────────────────────────────── */
 
 .toolbar {
   display: flex;
@@ -149,17 +214,23 @@
   gap: var(--space-4);
 }
 
+.search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 380px;
+}
+
 .search-input {
   width: 100%;
-  max-width: 360px;
-  background-color: var(--color-white);
+  background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-4);
+  padding: 9px var(--space-4);
   font-size: 14px;
   color: var(--color-text-primary);
   outline: none;
-  transition: border-color var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .search-input::placeholder {
@@ -167,7 +238,8 @@
 }
 
 .search-input:focus {
-  border-color: var(--color-text-primary);
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(44, 42, 38, 0.08);
 }
 
 .result-count {
@@ -192,9 +264,9 @@
   width: 28px;
   height: 28px;
   border: 2px solid var(--color-border);
-  border-top-color: var(--color-text-primary);
+  border-top-color: var(--color-accent);
   border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+  animation: spin 0.75s linear infinite;
 }
 
 .spinner-text {
@@ -215,17 +287,30 @@
   animation: fadeIn 0.3s ease;
 }
 
+.empty-state__ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
 .empty-state__line {
-  width: 48px;
+  width: 40px;
   height: 1px;
   background-color: var(--color-border-strong);
-  margin-bottom: var(--space-5);
+}
+
+.empty-state__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-border-strong);
 }
 
 .empty-state__title {
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 500;
+  font-style: italic;
+  font-size: 19px;
   color: var(--color-text-secondary);
   margin-bottom: var(--space-2);
 }

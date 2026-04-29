@@ -7,12 +7,13 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(26, 26, 24, 0.45);
+  background-color: rgba(20, 16, 10, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   animation: fadeIn 0.15s ease;
   padding: var(--space-4);
 }
@@ -20,14 +21,27 @@
 /* ── Modal box ─────────────────────────────────────────────── */
 
 .modal {
-  background-color: var(--color-white);
+  background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-8);
   width: 100%;
   max-width: 440px;
-  box-shadow: var(--shadow-lg);
-  animation: slideUp 0.2s ease;
+  box-shadow: var(--shadow-xl);
+  animation: slideUp 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative top bar */
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-border-strong));
 }
 
 /* ── Modal header ──────────────────────────────────────────── */
@@ -40,7 +54,7 @@
 
 .modal__title {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--color-text-primary);
   letter-spacing: -0.02em;
@@ -49,10 +63,10 @@
 .modal__subtitle {
   font-size: 13px;
   color: var(--color-text-muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
-/* ── Form field ────────────────────────────────────────────── */
+/* ── Form fields ───────────────────────────────────────────── */
 
 .form-field {
   margin-bottom: var(--space-4);
@@ -61,24 +75,25 @@
 .form-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--color-text-secondary);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: var(--space-1);
+  margin-bottom: 6px;
 }
 
 .form-input {
   width: 100%;
-  background-color: var(--color-white);
+  background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-3);
+  padding: 9px var(--space-3);
   font-size: 14px;
   color: var(--color-text-primary);
   outline: none;
-  transition: border-color var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .form-input::placeholder {
@@ -86,20 +101,22 @@
 }
 
 .form-input:focus {
-  border-color: var(--color-text-primary);
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(44, 42, 38, 0.08);
 }
 
 .form-input--error {
   border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px rgba(184, 50, 50, 0.08);
 }
 
 .form-error {
   font-size: 12px;
   color: var(--color-danger);
-  margin-top: var(--space-1);
+  margin-top: 5px;
 }
 
-/* ── Submit error banner ───────────────────────────────────── */
+/* ── Submit error ──────────────────────────────────────────── */
 
 .form-error-banner {
   background-color: var(--color-danger-bg);
@@ -120,4 +137,26 @@
   margin-top: var(--space-6);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
+}
+
+/* Modal button overrides — light context */
+.modal .btn--secondary-light {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.modal .btn--secondary-light:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.modal .btn--primary-dark {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  border-color: var(--color-accent);
+}
+
+.modal .btn--primary-dark:hover {
+  background-color: var(--color-accent-hover);
 }

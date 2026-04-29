@@ -46,7 +46,7 @@ export default function UserCard({ user, onEdit, onDelete }) {
       {/* Actions */}
       <div className="user-card__actions">
         <button
-          className="btn btn--secondary"
+          className="btn btn--secondary-light"
           onClick={() => onEdit(user)}
         >
           Edit

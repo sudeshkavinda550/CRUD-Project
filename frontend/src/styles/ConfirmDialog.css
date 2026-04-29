@@ -1,16 +1,29 @@
 /* ============================================================
-   ConfirmDialog.css — delete confirmation modal
+   ConfirmDialog.css — delete confirmation dialog
    ============================================================ */
 
 .confirm-dialog {
-  background-color: var(--color-white);
+  background-color: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-8);
   width: 100%;
   max-width: 380px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-xl);
   animation: slideUp 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Danger accent line on top */
+.confirm-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-danger), var(--color-danger-border));
 }
 
 .confirm-dialog__title {
@@ -25,17 +38,31 @@
 .confirm-dialog__message {
   font-size: 14px;
   color: var(--color-text-secondary);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .confirm-dialog__name {
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .confirm-dialog__actions {
   display: flex;
   gap: var(--space-3);
   justify-content: flex-end;
+}
+
+/* Light-context button overrides */
+.confirm-dialog .btn--secondary-light {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.confirm-dialog .btn--secondary-light:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
 }

@@ -20,7 +20,7 @@ export default function ConfirmDialog({ name, onConfirm, onCancel }) {
           database. This action cannot be undone.
         </p>
         <div className="confirm-dialog__actions">
-          <button className="btn btn--secondary" onClick={onCancel}>
+          <button className="btn btn--secondary-light" onClick={onCancel}>
             Cancel
           </button>
           <button className="btn btn--danger" onClick={onConfirm}>

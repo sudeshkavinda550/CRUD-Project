@@ -109,6 +109,7 @@ export default function App() {
           <button className="btn btn--primary" onClick={openCreate}>
             Add user
           </button>
+
         </div>
       </header>
 
@@ -152,7 +153,7 @@ export default function App() {
                 : 'Create your first user to get started.'}
             </p>
             {!search && (
-              <button className="btn btn--primary" onClick={openCreate}>
+              <button className="btn btn--primary-dark" onClick={openCreate}>
                 Add user
               </button>
             )}
