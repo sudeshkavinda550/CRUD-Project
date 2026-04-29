@@ -1,0 +1,11 @@
+backend
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+.env
+*.test
+*.out
+.vscode/
+.idea/
